@@ -1,0 +1,19 @@
+spring:
+  # Base de datos en memoria H2 para desarrollo
+  datasource:
+    url: jdbc:h2:file:./datalab-dev-db;DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  # Inicialización de la base de datos con JDBC (Spring Data crea las tablas, pero esto puede ayudar a añadir datos iniciales)
+  sql:
+    init:
+      mode: always
+  # Configuración de Spring Data JDBC
+  data:
+    jdbc:
+      repositories:
+        enabled: true
+
+# Usamos un archivo schema.sql para crear las tablas
+# Spring Data JDBC es más flexible con esto que JPA
