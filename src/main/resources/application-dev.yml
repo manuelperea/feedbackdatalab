@@ -15,5 +15,11 @@ spring:
       repositories:
         enabled: true
 
-# Usamos un archivo schema.sql para crear las tablas
-# Spring Data JDBC es más flexible con esto que JPA
+  # Configuración del ThreadPoolTaskExecutor
+  datalab:
+    executor:
+      tasks:
+        core-pool-size: 5     # Hilos que siempre están activos
+        max-pool-size: 10     # Máximo de hilos que se pueden crear
+        queue-capacity: 20    # Tamaño máximo de la cola para tareas en espera
+        keep-alive-seconds: 60 # Tiempo que un hilo inactivo extra se mantiene vivo
